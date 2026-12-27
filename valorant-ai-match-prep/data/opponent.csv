@@ -1,0 +1,9 @@
+team,opponent,match_id,map,round_number,side,agents,round_result,event_tags
+Sentinels,Cloud9,sen-c9-ascent-1,Ascent,1,attack,Jett|Sova|Omen|Killjoy|Raze,L,default
+Sentinels,Cloud9,sen-c9-ascent-1,Ascent,2,attack,Jett|Sova|Omen|Killjoy|Raze,W,mid-control;site-hit
+Sentinels,Cloud9,sen-c9-ascent-1,Ascent,3,defense,Jett|Sova|Omen|Killjoy|Raze,W,operator
+Sentinels,Cloud9,sen-c9-ascent-1,Ascent,4,defense,Jett|Sova|Omen|Killjoy|Raze,W,early-pick;retake
+Sentinels,100-Thieves,sen-100t-bind-1,Bind,1,attack,Raze|Fade|Brimstone|Cypher|Skye,W,fast-execute
+Sentinels,100-Thieves,sen-100t-bind-1,Bind,2,attack,Raze|Fade|Brimstone|Cypher|Skye,W,default;site-hit
+Sentinels,100-Thieves,sen-100t-bind-1,Bind,3,defense,Raze|Fade|Brimstone|Cypher|Skye,L,retake
+Sentinels,100-Thieves,sen-100t-bind-1,Bind,4,defense,Raze|Fade|Brimstone|Cypher|Skye,L,early-pick
