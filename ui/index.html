@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10151e">
+    <title>Valorant Match Prep</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Valorant Match Prep home">
+        <span class="brand-mark">V</span>
+        <span>STRATEGY<span class="brand-accent">LAB</span></span>
+      </a>
+      <div class="topbar-meta"><span class="live-dot"></span> MATCH PREP <span class="meta-divider">/</span> STRUCTURED DATA</div>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero">
+        <div class="eyebrow">SCOUT SMARTER · PLAN WITH EVIDENCE</div>
+        <h1>Better prep starts<br><span>before the veto.</span></h1>
+        <p>Compare your team's past rounds with an upcoming opponent. Find patterns worth reviewing, then let the coach decide what to do next.</p>
+        <div class="hero-note"><span class="note-icon">i</span> Historical patterns are clues, not predictions. You stay in control of the strategy.</div>
+      </section>
+
+      <section class="panel upload-panel" aria-labelledby="import-heading">
+        <div class="panel-heading">
+          <div>
+            <div class="eyebrow">01 / DATA IN</div>
+            <h2 id="import-heading">Bring both teams' history</h2>
+          </div>
+          <button id="load-samples" class="button button-quiet" type="button">Load demo data <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="upload-grid">
+          <label class="upload-card" for="team-file">
+            <span class="upload-index">YOUR TEAM</span>
+            <span class="upload-title">Team match history</span>
+            <span class="upload-help">One CSV · one round per row</span>
+            <span id="team-file-name" class="file-name">Choose a .csv file</span>
+            <input id="team-file" type="file" accept=".csv,text/csv">
+          </label>
+          <label class="upload-card" for="opponent-file">
+            <span class="upload-index">UPCOMING OPPONENT</span>
+            <span class="upload-title">Opponent match history</span>
+            <span class="upload-help">Use the same documented CSV format</span>
+            <span id="opponent-file-name" class="file-name">Choose a .csv file</span>
+            <input id="opponent-file" type="file" accept=".csv,text/csv">
+          </label>
+        </div>
+        <div class="upload-footer">
+          <p>CSV files stay in this local demo; nothing is stored between runs.</p>
+          <button id="analyze-button" class="button button-primary" type="button">Analyze match history <span aria-hidden="true">→</span></button>
+        </div>
+        <div id="app-status" class="status-message" role="status" aria-live="polite"></div>
+      </section>
+
+      <section id="results" class="results hidden" aria-live="polite">
+        <div class="results-heading">
+          <div>
+            <div class="eyebrow">02 / COMPARATIVE ANALYSIS</div>
+            <h2 id="report-title">Matchup report</h2>
+            <p class="section-description">Calculated from imported round results. Every rate includes its sample size.</p>
+          </div>
+          <span class="report-badge"><span class="live-dot"></span> DATA-LED</span>
+        </div>
+
+        <div id="team-overview" class="team-overview"></div>
+
+        <div class="analysis-grid">
+          <section class="panel analysis-panel" aria-labelledby="map-heading">
+            <div class="panel-heading compact-heading">
+              <div><div class="eyebrow">SHARED MAPS</div><h3 id="map-heading">Round outcomes by map</h3></div>
+              <span class="chart-mark">↗</span>
+            </div>
+            <div id="map-comparisons" class="comparison-list"></div>
+          </section>
+          <section class="panel analysis-panel" aria-labelledby="side-heading">
+            <div class="panel-heading compact-heading">
+              <div><div class="eyebrow">SIDE SPLIT</div><h3 id="side-heading">Attack &amp; defense</h3></div>
+              <span class="chart-mark">↗</span>
+            </div>
+            <div id="side-comparisons" class="comparison-list"></div>
+          </section>
+        </div>
+
+        <section class="panel patterns-panel" aria-labelledby="patterns-heading">
+          <div class="panel-heading compact-heading">
+            <div><div class="eyebrow">WHAT'S IN THE SAMPLE</div><h3 id="patterns-heading">Compositions &amp; tagged rounds</h3></div>
+          </div>
+          <div id="team-patterns" class="patterns-grid"></div>
+        </section>
+
+        <section class="limitations-panel" aria-labelledby="limitations-heading">
+          <div class="limitations-icon">!</div>
+          <div><h3 id="limitations-heading">Read the sample carefully</h3><ul id="limitations-list"></ul></div>
+        </section>
+
+        <section class="panel ai-panel" aria-labelledby="ai-heading">
+          <div class="ai-heading-row">
+            <div>
+              <div class="eyebrow">03 / COACHING POSSIBILITIES</div>
+              <h2 id="ai-heading">Ideas to review, not orders to follow.</h2>
+              <p class="section-description">AI can turn calculated findings into options. Check the evidence and use your coaching judgment.</p>
+            </div>
+            <div class="ai-spark" aria-hidden="true">✳</div>
+          </div>
+          <div class="ai-action-row">
+            <button id="generate-button" class="button button-ai" type="button" disabled>Generate possibilities <span aria-hidden="true">✦</span></button>
+            <span class="ai-provider-note">Requires an optional compatible AI endpoint</span>
+          </div>
+          <div id="ai-status" class="status-message" role="status" aria-live="polite"></div>
+          <div id="possibilities" class="possibilities-list"></div>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        <span>VALORANT MATCH PREP DEMO</span>
+        <span>Structured history only · no VOD or live-game collection</span>
+      </footer>
+    </main>
+  </body>
+</html>
