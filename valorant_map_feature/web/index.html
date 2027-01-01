@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valorant map analysis</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0b131b; color: #ece8e1; font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+    main { max-width: 1240px; margin: 0 auto; padding: 1rem; }
+    h1 { font-size: 1.3rem; margin: 0 0 .75rem; }
+    h2 { font-size: 1rem; margin: 1.25rem 0 .5rem; }
+    form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; }
+    label { display: grid; gap: .2rem; font-size: .85rem; color: #b8c4c8; }
+    label.check { display: flex; align-items: center; gap: .4rem; min-height: 2.3rem; }
+    select, input:not([type=checkbox]), button { font: inherit; color: #ece8e1; background: #17242f; border: 1px solid #3b4c58; padding: .4rem .6rem; }
+    button { cursor: pointer; }
+    #layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.25rem; margin-top: 1rem; }
+    #findings { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+    #findings button { width: 100%; text-align: left; }
+    #findings button[aria-pressed=true] { border-color: #ffe14d; }
+    #findings span { display: block; font-size: .87rem; color: #b8c4c8; }
+    #source { font-size: .87rem; color: #b8c4c8; }
+    #sample { background: #ffe14d; color: #0f1923; padding: .5rem .75rem; margin: 1rem 0 0; font-weight: 600; }
+    #warnings { color: #ffb3a7; font-size: .87rem; padding-left: 1.1rem; }
+    #place input { width: 7rem; }
+    #place input[name=label] { width: 14.8rem; }
+    @media (max-width: 860px) { #layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Map analysis</h1>
+  <form id="filters">
+    <label>Map <select name="map"></select></label>
+    <label>Show
+      <select name="context">
+        <option value="operator_hold">Operator angle holds</option>
+        <option value="rotation">Rotations</option>
+        <option value="site_defense">Defensive setups</option>
+      </select>
+    </label>
+    <label>Player <select name="player"><option value="">All players</option></select></label>
+    <label>Side
+      <select name="side">
+        <option value="">Both</option>
+        <option value="attacker">Attack</option>
+        <option value="defender">Defense</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" name="callouts" checked> Callouts</label>
+    <label class="check"><input type="checkbox" name="ai" disabled> Use AI</label>
+  </form>
+  <p id="sample" hidden>Synthetic sample data. Add GRID files to the data folder to see real matches.</p>
+  <div id="layout">
+    <valorant-map-overlay id="map"></valorant-map-overlay>
+    <aside>
+      <h2>Findings</h2>
+      <ol id="findings" aria-live="polite"></ol>
+      <ul id="warnings"></ul>
+      <p id="source"></p>
+      <h2>Highlight GRID coordinates</h2>
+      <form id="place">
+        <label>X <input name="x" type="number" step="any" required></label>
+        <label>Y <input name="y" type="number" step="any" required></label>
+        <label>Label <input name="label" maxlength="80"></label>
+        <button>Highlight</button>
+      </form>
+    </aside>
+  </div>
+</main>
+<script type="module" src="map-overlay.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
