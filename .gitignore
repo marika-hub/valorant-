@@ -1,0 +1,9 @@
+# GRID hackathon data and extracts must stay outside the project repository.
+stl-hackathon-2026-grid-starter/
+stl-hackathon-2026-grid-starter-main/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.duckdb
+grid-derived/

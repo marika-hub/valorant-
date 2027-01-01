@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10151e">
+    <title>Valorant Match Prep</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Valorant Match Prep home">
+        <span class="brand-mark">V</span>
+        <span>STRATEGY<span class="brand-accent">LAB</span></span>
+      </a>
+      <div class="topbar-meta"><span class="live-dot"></span> MATCH PREP <span class="meta-divider">/</span> STRUCTURED DATA</div>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero">
+        <div class="eyebrow">SCOUT SMARTER · PLAN WITH EVIDENCE</div>
+        <h1>Better prep starts<br><span>before the veto.</span></h1>
+        <p>Compare your team's past rounds with an upcoming opponent. Spot patterns to review, then choose your own plan.</p>
+        <div class="hero-note"><span class="note-icon">i</span> Past results can offer clues, but they can't predict the next game. You make the final call.</div>
+      </section>
+
+      <section class="panel upload-panel" aria-labelledby="import-heading">
+        <div class="panel-heading">
+          <div>
+            <div class="eyebrow">01 / DATA IN</div>
+            <h2 id="import-heading">Bring both teams' history</h2>
+          </div>
+          <button id="load-samples" class="button button-quiet" type="button">Use demo matchup <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="team-selection-grid">
+          <label class="team-selection" for="team-choice">
+            <span class="upload-index">YOUR TEAM</span>
+            <span class="selection-title">Choose saved history</span>
+            <select id="team-choice" class="team-select" aria-label="Choose your team from saved histories">
+              <option value="">Loading saved teams…</option>
+            </select>
+          </label>
+          <label class="team-selection" for="opponent-choice">
+            <span class="upload-index">UPCOMING OPPONENT</span>
+            <span class="selection-title">Choose saved history</span>
+            <select id="opponent-choice" class="team-select" aria-label="Choose an opponent from saved histories">
+              <option value="">Loading saved teams…</option>
+            </select>
+          </label>
+        </div>
+        <p class="selection-help">Choose saved teams above, or upload a CSV to use a different history.</p>
+        <div class="upload-grid">
+          <label class="upload-card" for="team-file">
+            <span class="upload-index">CSV OVERRIDE · YOUR TEAM</span>
+            <span class="upload-title">Upload custom history</span>
+            <span class="upload-help">One CSV file · one row for each round</span>
+            <span id="team-file-name" class="file-name">Choose a .csv file</span>
+            <input id="team-file" type="file" accept=".csv,text/csv">
+          </label>
+          <label class="upload-card" for="opponent-file">
+            <span class="upload-index">CSV OVERRIDE · OPPONENT</span>
+            <span class="upload-title">Upload custom history</span>
+            <span class="upload-help">Use the same CSV format as your team's file</span>
+            <span id="opponent-file-name" class="file-name">Choose a .csv file</span>
+            <input id="opponent-file" type="file" accept=".csv,text/csv">
+          </label>
+        </div>
+        <div class="upload-footer">
+          <p>Your CSV files are used for this run and aren't saved between runs.</p>
+          <button id="analyze-button" class="button button-primary" type="button">Analyze match history <span aria-hidden="true">→</span></button>
+        </div>
+        <div id="app-status" class="status-message" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel grid-panel" aria-labelledby="grid-heading">
+        <div class="panel-heading">
+          <div>
+            <div class="eyebrow">LOCAL GRID SCOUTING</div>
+            <h2 id="grid-heading">Compare map results &amp; agent comps</h2>
+          </div>
+          <span class="report-badge">LOCAL DATA ONLY</span>
+        </div>
+        <p class="section-description">Compares the selected teams' local match results, rounds, agents, abilities, and player locations. GRID data stays on this computer and is not sent to Gemini. Map images and map setup data load from the linked map project.</p>
+        <div class="team-selection-grid">
+          <label class="team-selection" for="grid-team-choice">
+            <span class="upload-index">YOUR TEAM</span>
+            <span class="selection-title">Choose a GRID team</span>
+            <select id="grid-team-choice" class="team-select" aria-label="Choose your team from local GRID metadata" disabled>
+              <option value="">Loading local GRID teams…</option>
+            </select>
+          </label>
+          <label class="team-selection" for="grid-opponent-choice">
+            <span class="upload-index">UPCOMING OPPONENT</span>
+            <span class="selection-title">Choose a GRID opponent</span>
+            <select id="grid-opponent-choice" class="team-select" aria-label="Choose an opponent from local GRID metadata" disabled>
+              <option value="">Loading local GRID teams…</option>
+            </select>
+          </label>
+        </div>
+        <div class="upload-footer">
+          <p>This works only when the app runs on your computer with <code>STL_DATA_DIR</code> set.</p>
+          <button id="grid-analyze-button" class="button button-primary" type="button" disabled>Analyze GRID data <span aria-hidden="true">→</span></button>
+        </div>
+        <div id="grid-status" class="status-message" role="status" aria-live="polite"></div>
+      </section>
+
+      <section id="grid-results" class="grid-results hidden" aria-live="polite">
+        <div class="results-heading">
+          <div>
+            <div class="eyebrow">GRID MAP-LEVEL REPORT</div>
+            <h2 id="grid-report-title">GRID matchup</h2>
+            <p class="section-description">Shows completed match results, team lineups, and player locations recorded each round.</p>
+          </div>
+          <span class="report-badge">NOT SENT TO AI</span>
+        </div>
+        <div id="grid-team-overview" class="team-overview"></div>
+        <div class="analysis-grid">
+          <section class="panel analysis-panel" aria-labelledby="grid-map-heading">
+            <div class="panel-heading compact-heading">
+              <div><div class="eyebrow">SHARED MAPS</div><h3 id="grid-map-heading">Map wins</h3></div>
+              <span class="chart-mark">↗</span>
+            </div>
+            <div id="grid-map-comparisons" class="comparison-list"></div>
+          </section>
+          <section class="panel analysis-panel" aria-labelledby="grid-composition-heading">
+            <div class="panel-heading compact-heading">
+              <div><div class="eyebrow">SHARED AGENT COMPS</div><h3 id="grid-composition-heading">Composition map wins</h3></div>
+              <span class="chart-mark">↗</span>
+            </div>
+            <div id="grid-composition-comparisons" class="comparison-list"></div>
+          </section>
+        </div>
+        <div class="analysis-grid grid-extra-comparisons">
+          <section class="panel analysis-panel" aria-labelledby="grid-agent-heading">
+            <div class="panel-heading compact-heading">
+              <div><div class="eyebrow">AGENT PICK RESULTS</div><h3 id="grid-agent-heading">Wins by agent</h3></div>
+              <span class="chart-mark">↗</span>
+            </div>
+            <div id="grid-agent-comparisons" class="comparison-list"></div>
+          </section>
+          <section class="panel analysis-panel" aria-labelledby="grid-patch-heading">
+            <div class="panel-heading compact-heading">
+              <div><div class="eyebrow">PATCH HISTORY</div><h3 id="grid-patch-heading">Map results by patch</h3></div>
+              <span class="chart-mark">↗</span>
+            </div>
+            <div id="grid-patch-comparisons" class="comparison-list"></div>
+          </section>
+        </div>
+        <section class="panel analysis-panel grid-event-panel" aria-labelledby="grid-event-heading">
+          <div class="panel-heading compact-heading">
+            <div><div class="eyebrow">ROUND &amp; MATCH EVENTS</div><h3 id="grid-event-heading">Side, opening, loadout &amp; objective patterns</h3></div>
+            <span class="report-badge">TEAM AGGREGATES</span>
+          </div>
+          <div id="grid-event-team-panels" class="event-team-panels"></div>
+          <div class="analysis-grid grid-event-comparisons">
+            <section class="panel analysis-panel" aria-labelledby="grid-event-history-heading">
+              <div class="panel-heading compact-heading">
+                <div><div class="eyebrow">TOURNAMENT HISTORY</div><h3 id="grid-event-history-heading">Results by event &amp; stage</h3></div>
+                <span class="chart-mark">↗</span>
+              </div>
+              <div id="grid-event-comparisons" class="comparison-list"></div>
+            </section>
+            <section class="panel analysis-panel" aria-labelledby="grid-ability-heading">
+              <div class="panel-heading compact-heading">
+                <div><div class="eyebrow">ABILITY USE</div><h3 id="grid-ability-heading">GRID-linked ability counts</h3></div>
+                <span class="chart-mark">↗</span>
+              </div>
+              <div id="grid-ability-comparisons" class="event-team-panels"></div>
+            </section>
+          </div>
+        </section>
+        <section class="panel analysis-panel grid-scouting-signals-panel" aria-labelledby="grid-scouting-signals-heading">
+          <div class="panel-heading compact-heading">
+            <div><div class="eyebrow">EVENT-LEVEL SIGNALS</div><h3 id="grid-scouting-signals-heading">Tempo, trades &amp; repeated cast patterns</h3></div>
+            <span class="report-badge">COARSE EVIDENCE</span>
+          </div>
+          <p class="section-description">See when each team first uses an ability, how often a teammate gets a kill within three seconds of a death, and which ability casts look similar.</p>
+          <div id="grid-scouting-signals" class="event-team-panels"></div>
+        </section>
+        <section class="panel analysis-panel position-map-panel" aria-labelledby="grid-position-heading">
+          <div class="panel-heading compact-heading">
+            <div><div class="eyebrow">PLAYER POSITION PATTERNS</div><h3 id="grid-position-heading">Repeated locations on the map</h3></div>
+            <span class="report-badge">LOCAL GRID DATA</span>
+          </div>
+          <p class="section-description">Choose a map and team to see areas where players appeared in more than one round. Bigger markers mean more rounds. This does not show whether a player was holding, rotating, or planning anything.</p>
+          <div class="grid-map-controls">
+            <label class="grid-map-control" for="grid-position-map-choice">
+              <span class="upload-index">MAP</span>
+              <select id="grid-position-map-choice" class="team-select" aria-label="Map for player position patterns"></select>
+            </label>
+            <label class="grid-map-control" for="grid-position-team-choice">
+              <span class="upload-index">TEAM</span>
+              <select id="grid-position-team-choice" class="team-select" aria-label="Team for player position patterns"></select>
+            </label>
+          </div>
+          <div id="grid-position-status" class="status-message" role="status" aria-live="polite"></div>
+          <div id="grid-position-map-frame" class="grid-position-map-frame">
+            <img id="grid-position-map-image" class="grid-position-map-image" alt="">
+            <svg id="grid-position-map-overlay" class="grid-position-map-overlay" viewBox="0 0 1000 1000" role="img" aria-label="Repeated player position hotspots"></svg>
+          </div>
+          <div class="grid-position-legend" aria-label="Map marker legend">
+            <span><i class="grid-position-dot team-dot"></i><span id="grid-position-team-label">Your team</span></span>
+            <span>Bigger markers mean the spot appeared in more rounds.</span>
+          </div>
+        </section>
+        <section class="panel analysis-panel utility-panel" aria-labelledby="grid-utility-heading">
+          <div class="panel-heading compact-heading">
+            <div><div class="eyebrow">ABILITY ORIGIN SAMPLES</div><h3 id="grid-utility-heading">Coarse cast-position cells</h3></div>
+            <span class="report-badge">NOT LANDING SITES</span>
+          </div>
+          <p class="section-description">Each map is split into 16 boxes. Counts show where an ability was thrown from when GRID could place it. They do not show where it landed or the game's named callouts.</p>
+          <div id="grid-utility-grids" class="utility-grids"></div>
+        </section>
+        <aside class="public-context-panel" aria-label="Public VALORANT context sources">
+          <div class="eyebrow">PUBLIC CONTEXT · SEPARATE FROM GRID</div>
+          <p>For current VCT results, see Riot's <a href="https://valorantesports.com/gpr" target="_blank" rel="noopener noreferrer">Global Power Rankings</a> or the <a href="https://vct-reference.com" target="_blank" rel="noopener noreferrer">VCT Reference stats database</a>. These sites are separate from this GRID report.</p>
+        </aside>
+        <section class="limitations-panel" aria-labelledby="grid-limitations-heading">
+          <div class="limitations-icon">!</div>
+          <div><h3 id="grid-limitations-heading">GRID data limits</h3><ul id="grid-limitations-list"></ul></div>
+        </section>
+      </section>
+
+      <section id="results" class="results hidden" aria-live="polite">
+        <div class="results-heading">
+          <div>
+            <div class="eyebrow">02 / TEAM COMPARISON</div>
+            <h2 id="report-title">Matchup report</h2>
+            <p class="section-description">These stats come from the match history you selected. Each percentage shows how many rounds it is based on.</p>
+          </div>
+          <span class="report-badge"><span class="live-dot"></span> DATA-LED</span>
+        </div>
+
+        <div id="team-overview" class="team-overview"></div>
+
+        <div class="analysis-grid">
+          <section class="panel analysis-panel" aria-labelledby="map-heading">
+            <div class="panel-heading compact-heading">
+              <div><div class="eyebrow">SHARED MAPS</div><h3 id="map-heading">Round outcomes by map</h3></div>
+              <span class="chart-mark">↗</span>
+            </div>
+            <div id="map-comparisons" class="comparison-list"></div>
+          </section>
+          <section class="panel analysis-panel" aria-labelledby="side-heading">
+            <div class="panel-heading compact-heading">
+              <div><div class="eyebrow">SIDE SPLIT</div><h3 id="side-heading">Attack &amp; defense</h3></div>
+              <span class="chart-mark">↗</span>
+            </div>
+            <div id="side-comparisons" class="comparison-list"></div>
+          </section>
+          <section class="panel analysis-panel" aria-labelledby="composition-heading">
+            <div class="panel-heading compact-heading">
+              <div><div class="eyebrow">SHARED LINEUPS</div><h3 id="composition-heading">Results with the same agents</h3></div>
+              <span class="chart-mark">↗</span>
+            </div>
+            <div id="composition-comparisons" class="comparison-list"></div>
+          </section>
+          <section class="panel analysis-panel" aria-labelledby="tag-heading">
+            <div class="panel-heading compact-heading">
+              <div><div class="eyebrow">SHARED ROUND LABELS</div><h3 id="tag-heading">Results for rounds with the same label</h3></div>
+              <span class="chart-mark">↗</span>
+            </div>
+            <div id="tag-comparisons" class="comparison-list"></div>
+          </section>
+        </div>
+
+        <section class="panel patterns-panel" aria-labelledby="patterns-heading">
+          <div class="panel-heading compact-heading">
+            <div><div class="eyebrow">IN THESE MATCHES</div><h3 id="patterns-heading">Team lineups &amp; round labels</h3></div>
+          </div>
+          <div id="team-patterns" class="patterns-grid"></div>
+        </section>
+
+        <section class="limitations-panel" aria-labelledby="limitations-heading">
+          <div class="limitations-icon">!</div>
+          <div><h3 id="limitations-heading">What this report can't tell you</h3><ul id="limitations-list"></ul></div>
+        </section>
+
+        <section class="panel ai-panel" aria-labelledby="ai-heading">
+          <div class="ai-heading-row">
+            <div>
+              <div class="eyebrow">03 / COACHING POSSIBILITIES</div>
+              <h2 id="ai-heading">Ideas to review, not orders to follow.</h2>
+              <p class="section-description">AI can explain the stats and suggest ideas to review. Check the evidence and make the final call.</p>
+            </div>
+            <div class="ai-spark" aria-hidden="true">✳</div>
+          </div>
+          <div class="ai-action-row">
+            <button id="generate-button" class="button button-ai" type="button" disabled>Generate possibilities <span aria-hidden="true">✦</span></button>
+            <span class="ai-provider-note">Gemini is ready when an API key is set on the server</span>
+          </div>
+          <div id="ai-status" class="status-message" role="status" aria-live="polite"></div>
+          <div id="ai-conclusion" class="ai-conclusion hidden" aria-live="polite"></div>
+          <div id="possibilities" class="possibilities-list"></div>
+          <section id="coach-chat" class="coach-chat hidden" aria-labelledby="coach-chat-heading">
+            <div class="panel-heading compact-heading">
+              <div><div class="eyebrow">ASK A FOLLOW-UP</div><h3 id="coach-chat-heading">Talk through this matchup</h3></div>
+              <span class="report-badge">CSV REPORT ONLY</span>
+            </div>
+            <p class="section-description">Ask about the conclusion, stats, maps, sides, or team lineups. The chat uses this report only; it never gets local GRID data.</p>
+            <div id="coach-messages" class="coach-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+            <form id="coach-chat-form" class="coach-chat-form">
+              <label for="coach-question" class="upload-index">YOUR QUESTION</label>
+              <textarea id="coach-question" class="coach-question" rows="3" maxlength="1000" placeholder="What should we review first, and why?" required></textarea>
+              <div class="chat-submit-row">
+                <span class="ai-provider-note">Your question and this report's stats are sent to the AI service.</span>
+                <button id="coach-send-button" class="button button-ai" type="submit" disabled>Ask coach AI <span aria-hidden="true">↗</span></button>
+              </div>
+            </form>
+            <div id="coach-chat-status" class="status-message" role="status" aria-live="polite"></div>
+          </section>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        <span>VALORANT MATCH PREP DEMO</span>
+        <span>Uses match history only · does not record VODs or live games</span>
+      </footer>
+    </main>
+  </body>
+</html>
